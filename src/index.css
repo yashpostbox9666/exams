@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #dbeafe;
+  color: #0f172a;
+}
+
+.cinematic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/backdrop.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+}
+
+.cinematic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 95%, rgba(212, 175, 55, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(248, 250, 255, 0.08) 50%, rgba(255, 250, 240, 0.16) 100%);
+  backdrop-filter: saturate(1.18) contrast(1.03);
+  -webkit-backdrop-filter: saturate(1.18) contrast(1.03);
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.cinema-grid {
+  background-image: none;
+}
+
+.royal-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.34) 100%);
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 32px -12px rgba(15, 23, 42, 0.12), inset 0 -1px 0 rgba(212, 175, 55, 0.24);
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.30) 52%, rgba(255, 252, 245, 0.42) 100%);
+  backdrop-filter: blur(28px) saturate(1.75);
+  -webkit-backdrop-filter: blur(28px) saturate(1.75);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 14px 38px -14px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(212, 175, 55, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.14);
+}
+
+.glass-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 251, 242, 0.44) 100%);
+  backdrop-filter: blur(26px) saturate(1.75);
+  -webkit-backdrop-filter: blur(26px) saturate(1.75);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow:
+    0 14px 34px -12px rgba(15, 23, 42, 0.15),
+    0 0 0 1px rgba(212, 175, 55, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.15);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease, background 240ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.40) 55%, rgba(255, 250, 238, 0.54) 100%);
+  border-color: rgba(212, 175, 55, 0.62);
+  box-shadow:
+    0 22px 46px -14px rgba(15, 23, 42, 0.22),
+    0 0 28px -6px rgba(212, 175, 55, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.hero-cinema {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(212, 175, 55, 0.24), transparent 44%),
+    radial-gradient(circle at 8% 88%, rgba(37, 99, 235, 0.18), transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 249, 236, 0.48) 100%);
+  backdrop-filter: blur(32px) saturate(1.85);
+  -webkit-backdrop-filter: blur(32px) saturate(1.85);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 56px -16px rgba(15, 23, 42, 0.20),
+    0 0 0 1px rgba(212, 175, 55, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.22);
+}
+
+.royal-btn-primary {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #172554 100%);
+  color: #f8e3a8;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 236, 179, 0.35);
+  transition: all 200ms ease;
+}
+
+.royal-btn-primary:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #1e3a8a 100%);
+  color: #fff3cc;
+  border-color: rgba(234, 197, 88, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.52), 0 0 18px -4px rgba(212, 175, 55, 0.35);
+}
+
+.glass-chip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.30) 100%);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-chip:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 251, 240, 0.54) 100%);
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.royal-gold-ring {
+  background: linear-gradient(135deg, #d4af37 0%, #f7e4a1 45%, #b8860b 100%);
+  box-shadow: 0 8px 22px -6px rgba(180, 134, 11, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.pulse-dot {
+  animation: pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}

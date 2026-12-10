@@ -1,0 +1,19 @@
+{
+  "name": "Exam Command Center — Yashwanth M",
+  "short_name": "Exam Center",
+  "description": "Personal 2026–2027 competitive exam tracker, centres, call letters & results.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#dbeafe",
+  "theme_color": "#a7c5ff",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

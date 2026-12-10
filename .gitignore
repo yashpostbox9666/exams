@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production build output (built on Netlify/Vercel via `npm run build`)
+dist/
+dist-ssr/
+
+# Vite & Vitest caches
+.vite/
+*.local
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
