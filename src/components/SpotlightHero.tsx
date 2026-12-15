@@ -21,7 +21,7 @@ export function SpotlightHero({
   const days = nextExam ? getDaysUntil(nextExam.startDate) : null;
 
   return (
-    <section id="spotlightSection" className="hero-cinema rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+    <section id="spotlightSection" className="hero-cinema rounded-2xl p-4 sm:p-6 relative overflow-hidden">
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="flex items-start sm:items-center gap-4 min-w-0">
           <button
@@ -94,34 +94,44 @@ export function SpotlightHero({
         </div>
 
         {nextExam ? (
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-            <div
-              id="spotlightCountdownBox"
-              className="px-4 py-2.5 rounded-xl bg-white/75 border border-blue-300/60 text-center min-w-[96px]"
-            >
+          <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+            <div className="flex items-center justify-between sm:justify-start gap-2.5">
               <div
-                id="spotlightDaysNum"
-                className="font-display text-2xl sm:text-3xl font-bold text-orange-700 leading-none"
+                id="spotlightCountdownBox"
+                className="flex items-center sm:block gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white/75 border border-blue-300/60 text-center sm:min-w-[96px]"
               >
-                {days === null ? '--' : days === 0 ? 'NOW' : days}
+                <div
+                  id="spotlightDaysNum"
+                  className="font-display text-2xl sm:text-3xl font-bold text-orange-700 leading-none"
+                >
+                  {days === null ? '--' : days === 0 ? 'NOW' : days}
+                </div>
+                <div
+                  id="spotlightDaysLabel"
+                  className="text-[10px] uppercase tracking-widest text-slate-600 sm:mt-1"
+                >
+                  {days === 0 ? 'Exam Day' : days === 1 ? 'Day Left' : 'Days Left'}
+                </div>
               </div>
-              <div
-                id="spotlightDaysLabel"
-                className="text-[10px] uppercase tracking-widest text-slate-600 mt-1"
+              <button
+                type="button"
+                onClick={() => onEditExam(nextExam.id)}
+                className="sm:hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold bg-blue-500/15 hover:bg-indigo-500/30 text-blue-800 rounded-xl border border-blue-400/40 transition-colors cursor-pointer"
               >
-                {days === 0 ? 'Exam Day' : days === 1 ? 'Day Left' : 'Days Left'}
-              </div>
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Update</span>
+              </button>
             </div>
-            <div id="spotlightDocBtns" className="flex flex-wrap items-center gap-2">
+            <div id="spotlightDocBtns" className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 empty:hidden">
               {isSafeUrl(nextExam.applicationUrl) ? (
                 <a
                   href={nextExam.applicationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white/80 hover:bg-white/45 backdrop-blur-md text-blue-800 rounded-xl border border-blue-400/35 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white/80 hover:bg-white/45 backdrop-blur-md text-blue-800 rounded-xl border border-blue-400/35 transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Application</span>
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Application</span>
                 </a>
               ) : (
                 nextExam.localAppFileId && (
@@ -130,10 +140,10 @@ export function SpotlightHero({
                     onClick={() =>
                       nextExam.localAppFileId && void openLocalAttachmentInNewTab(nextExam.localAppFileId)
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white/80 hover:bg-white/45 backdrop-blur-md text-blue-800 rounded-xl border border-blue-400/35 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-white/80 hover:bg-white/45 backdrop-blur-md text-blue-800 rounded-xl border border-blue-400/35 transition-colors cursor-pointer"
                   >
-                    <Paperclip className="w-3.5 h-3.5" />
-                    <span>Local App</span>
+                    <Paperclip className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Local App</span>
                   </button>
                 )
               )}
@@ -142,10 +152,10 @@ export function SpotlightHero({
                   href={nextExam.callLetterUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors"
                 >
-                  <Ticket className="w-3.5 h-3.5" />
-                  <span>Call Letter</span>
+                  <Ticket className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Call Letter</span>
                 </a>
               ) : (
                 nextExam.localCallLetterFileId && (
@@ -155,10 +165,10 @@ export function SpotlightHero({
                       nextExam.localCallLetterFileId &&
                       void openLocalAttachmentInNewTab(nextExam.localCallLetterFileId)
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
                   >
-                    <Paperclip className="w-3.5 h-3.5" />
-                    <span>Local Call Letter</span>
+                    <Paperclip className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Local Call Letter</span>
                   </button>
                 )
               )}
@@ -167,7 +177,7 @@ export function SpotlightHero({
               id="btnSpotlightEdit"
               type="button"
               onClick={() => onEditExam(nextExam.id)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold bg-blue-500/15 hover:bg-indigo-500/30 text-blue-800 rounded-xl border border-blue-400/40 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold bg-blue-500/15 hover:bg-indigo-500/30 text-blue-800 rounded-xl border border-blue-400/40 transition-colors cursor-pointer"
             >
               <Pencil className="w-3.5 h-3.5" />
               <span>Update</span>

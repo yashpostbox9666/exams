@@ -110,11 +110,11 @@ export function DriveSyncModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
     >
-      <div className="bg-white/95 backdrop-blur-3xl border border-white/90 shadow-2xl rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white/95 backdrop-blur-3xl border border-white/90 shadow-2xl rounded-2xl w-full max-w-2xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200/85 flex items-center justify-between bg-white/75">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/85 flex items-center justify-between gap-2 bg-white/75">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-blue-500/12 border border-blue-400/40 flex items-center justify-center shrink-0">
               <HardDrive className="w-5 h-5 text-blue-700" />
@@ -139,7 +139,7 @@ export function DriveSyncModal({
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto space-y-5 text-sm">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-5 text-sm">
           {/* Status & Schedule Bar */}
           <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
@@ -220,7 +220,7 @@ export function DriveSyncModal({
 
           {/* Mode Tabs */}
           <div className="space-y-3">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-1">
               {modeTabs.map((tab) => {
                 const active = config.mode === tab.id;
                 return (
@@ -230,7 +230,7 @@ export function DriveSyncModal({
                     onClick={() =>
                       onUpdateConfig((prev) => ({ ...prev, mode: tab.id, lastError: null }))
                     }
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                       active
                         ? 'royal-btn-primary'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'

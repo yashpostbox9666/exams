@@ -158,19 +158,20 @@ export function CalendarView({
             </div>
           )}
 
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center">
             {DAY_NAMES.map((dn) => (
-              <div key={dn} className="text-[11px] font-bold uppercase tracking-wider text-slate-600 py-1">
-                {dn}
+              <div key={dn} className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 py-1">
+                <span className="sm:hidden">{dn.charAt(0)}</span>
+                <span className="hidden sm:inline">{dn}</span>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {Array.from({ length: firstDay }).map((_, idx) => (
               <div
                 key={`blank-${idx}`}
-                className="min-h-[82px] sm:min-h-[96px] rounded-xl bg-white/15 border border-white/30"
+                className="min-h-[48px] sm:min-h-[96px] rounded-lg sm:rounded-xl bg-white/15 border border-white/30"
               />
             ))}
 
@@ -193,13 +194,13 @@ export function CalendarView({
                   key={iso}
                   type="button"
                   onClick={() => onSelectDate(iso)}
-                  className={`cal-day-cell text-left min-h-[82px] sm:min-h-[96px] p-1.5 sm:p-2 rounded-xl border backdrop-blur-md transition-all flex flex-col gap-1 focus:outline-none cursor-pointer ${cellBorder}`}
+                  className={`cal-day-cell text-left min-h-[48px] sm:min-h-[96px] p-1 sm:p-2 rounded-lg sm:rounded-xl border backdrop-blur-md transition-all flex flex-col items-center sm:items-stretch justify-between sm:justify-start gap-1 focus:outline-none cursor-pointer ${cellBorder}`}
                 >
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex items-center justify-center sm:justify-between w-full">
                     <span
-                      className={`text-xs font-bold ${
+                      className={`text-[11px] sm:text-xs font-bold ${
                         isToday
-                          ? 'w-6 h-6 rounded-full royal-btn-primary inline-flex items-center justify-center text-[11px]'
+                          ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full royal-btn-primary inline-flex items-center justify-center text-[10px] sm:text-[11px]'
                           : dayExams.length > 0
                           ? 'text-slate-900'
                           : 'text-slate-600'
@@ -209,13 +210,36 @@ export function CalendarView({
                     </span>
                     {dayExams.length > 0 && (
                       <span
-                        className={`w-1.5 h-1.5 rounded-full ${
+                        className={`hidden sm:inline-block w-1.5 h-1.5 rounded-full ${
                           dayExams.some((e) => e.status === 'Upcoming') ? 'bg-orange-500' : 'bg-emerald-500'
                         }`}
                       />
                     )}
                   </div>
-                  <div className="space-y-1 w-full overflow-hidden">
+
+                  {/* Mobile compact dots (avoids unreadable 2-letter truncated chips on narrow screens) */}
+                  {dayExams.length > 0 && (
+                    <div className="flex sm:hidden items-center justify-center gap-0.5 flex-wrap pb-0.5">
+                      {dayExams.slice(0, 3).map((ex) => (
+                        <span
+                          key={ex.id}
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            ex.status === 'Upcoming'
+                              ? 'bg-orange-500'
+                              : ex.status === 'Completed'
+                              ? 'bg-emerald-500'
+                              : 'bg-blue-600'
+                          }`}
+                        />
+                      ))}
+                      {dayExams.length > 3 && (
+                        <span className="text-[8px] font-bold text-blue-700 leading-none">+</span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Desktop full chips */}
+                  <div className="hidden sm:block space-y-1 w-full overflow-hidden">
                     {dayExams.slice(0, 2).map((ex) => {
                       let chipCls = 'bg-blue-600/15 text-blue-900 border-blue-400/40';
                       if (ex.status === 'Upcoming') chipCls = 'bg-orange-500/18 text-orange-900 border-orange-400/50';

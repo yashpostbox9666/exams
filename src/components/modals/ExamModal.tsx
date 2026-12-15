@@ -186,10 +186,10 @@ export function ExamModal({
         const f = e.dataTransfer.files?.[0];
         if (f) void handleProcessModalDrop(f);
       }}
-      className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
     >
-      <div className="bg-white/90 backdrop-blur-3xl border border-white/90 shadow-2xl rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200/85 flex items-center justify-between bg-white/65">
+      <div className="bg-white/90 backdrop-blur-3xl border border-white/90 shadow-2xl rounded-2xl w-full max-w-2xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/85 flex items-center justify-between gap-2 bg-white/65">
           <div>
             <h2 id="modalTitle" className="font-display text-base sm:text-lg font-bold text-slate-900">
               {editingExam ? `Edit — ${editingExam.name}` : 'Add New Exam'}
@@ -209,7 +209,7 @@ export function ExamModal({
           </button>
         </div>
 
-        <form id="examForm" onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
+        <form id="examForm" onSubmit={handleSubmit} className="p-4 sm:p-5 overflow-y-auto space-y-4">
           {onAutoDetectDropFile && (
             <div
               className={`rounded-xl border-2 border-dashed p-3.5 transition-all ${

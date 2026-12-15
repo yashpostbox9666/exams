@@ -61,35 +61,37 @@ export function QuickDropBanner({
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
         {/* Zero-form Drag & Drop Zone */}
-        <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/25 to-blue-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
-            {isParsingDrop ? (
-              <Loader2 className="w-5 h-5 text-orange-700 animate-spin" />
-            ) : (
-              <Sparkles className="w-5 h-5 text-orange-700" />
-            )}
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display text-sm font-bold text-slate-900">
-                {isParsingDrop
-                  ? parsingStatusText || 'Auto-detecting exam details...'
-                  : 'Drag & Drop Exam PDF or Screenshot — Auto-Adds Instantly'}
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 border border-emerald-500/30">
-                No Form Typing Needed
-              </span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0 flex-1">
+          <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400/25 to-blue-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+              {isParsingDrop ? (
+                <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 text-orange-700 animate-spin" />
+              ) : (
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-orange-700" />
+              )}
             </div>
-            <p className="text-xs text-slate-600 truncate mt-0.5">
-              Drop any Call Letter, Application PDF, Scorecard, or Screenshot to auto-detect Exam Name, Date, Shift, Venue, Reg &amp; Roll No.
-            </p>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="font-display text-sm font-bold text-slate-900 leading-snug">
+                  {isParsingDrop
+                    ? parsingStatusText || 'Auto-detecting exam details...'
+                    : 'Drop Exam PDF or Screenshot — Auto-Adds'}
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 border border-emerald-500/30 whitespace-nowrap">
+                  No Form Typing
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-2 sm:truncate mt-0.5">
+                Auto-detects Exam Name, Date, Shift, Venue, Reg &amp; Roll No.
+              </p>
+            </div>
           </div>
           <button
             id="btnQuickChooseExamFile"
             type="button"
             disabled={isParsingDrop}
             onClick={() => inputRef.current?.click()}
-            className="royal-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl shrink-0 cursor-pointer disabled:opacity-60"
+            className="royal-btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl w-full sm:w-auto shrink-0 cursor-pointer disabled:opacity-60"
           >
             {isParsingDrop ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
