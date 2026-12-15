@@ -101,7 +101,7 @@ export function BackupModal({
           </div>
 
           <div className="pt-3 border-t border-slate-200/85 flex items-center justify-between gap-3">
-            <span className="text-xs text-slate-600">Reset to synced Drive dossier (23 exams)?</span>
+            <span className="text-xs text-slate-600">Reset to synced Drive dossier (22 exams)?</span>
             <button
               id="btnResetDefaults"
               type="button"

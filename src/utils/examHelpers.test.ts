@@ -65,14 +65,14 @@ describe('examHelpers', () => {
     expect(gateSearch[0].name).toBe('GATE EC Paper 2027');
   });
 
-  it('computes KPI totals matching the 23 synced exams', () => {
+  it('computes KPI totals matching the 22 synced exams', () => {
     const kpi = computeExamKPIs(INITIAL_EXAMS);
-    expect(kpi.total).toBe(23);
-    expect(kpi.completed).toBe(14);
+    expect(kpi.total).toBe(22);
+    expect(kpi.completed).toBe(13);
     expect(kpi.upcoming).toBe(9);
-    expect(kpi.awaited).toBe(6);
-    expect(kpi.appCount).toBe(22);
-    expect(kpi.callLetterCount).toBe(15);
+    expect(kpi.awaited).toBe(3);
+    expect(kpi.appCount).toBe(21);
+    expect(kpi.callLetterCount).toBe(14);
   });
 
   it('exports valid CSV with escaped quotes and parses JSON backups safely', () => {

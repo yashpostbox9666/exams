@@ -108,25 +108,6 @@ export const INITIAL_EXAMS: Exam[] = [
     notes: ''
   },
   {
-    id: 'ex-23',
-    name: 'Coal India Limited (CIL) MT',
-    category: 'Engineering / PSU',
-    stage: 'CBT — E&T Discipline (Advt. 03/2026)',
-    examDateText: 'August 24, 2026 (Monday)',
-    startDate: '2026-08-24',
-    shiftTime: '03:00 PM – 06:00 PM (Reporting: 01:30 PM)',
-    centre: 'iON Digital Zone iDZ 2 Keesara (Vasanta Vibrance, Medchal-Malkajgiri, Hyd)',
-    regNumber: 'CIL20260263673',
-    rollNumber: '1903121500172',
-    admitCard: 'Downloaded',
-    status: 'Completed',
-    expectedResultDate: 'TBA',
-    result: 'Pending',
-    applicationUrl: 'https://drive.google.com/file/d/1lJsqA6L87UCGhR6_z3e3IehwTsC5sUpk/view?usp=drivesdk',
-    callLetterUrl: 'https://drive.google.com/file/d/14Gq4E46LLnt8vQhFWYvqfBoHUnqWC9lq/view?usp=drivesdk',
-    notes: 'Management Trainee — Electronics & Telecom (Post Code 15)'
-  },
-  {
     id: 'ex-3',
     name: 'NICL Assistant',
     category: 'Banking & Insurance',
@@ -159,7 +140,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'November 2026',
-    result: 'Awaited',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/14TCITpWMGvhGvBywEWAtxc4KCeqHyhKg/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1ghZkLD4D7KWOuUqOpEc28jBifNgs4Q1Q/view?usp=drivesdk',
     notes: 'Mains scheduled Nov 23, 2026'
@@ -254,7 +235,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'December 2026',
-    result: 'Awaited',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/1JilUAKae5BmU9aFsE7FYb_pMxp2clulR/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1l4qFru9zPyoTuEvmWHavcHqsTxdpQlTR/view?usp=drivesdk',
     notes: 'RRB Chennai • Electronics & Allied Engineering'
@@ -273,7 +254,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'January 2027',
-    result: 'Awaited',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/1sKyn0DpTCxzls34wr2hd75wzAlBQ01p4/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/11_sngazpRXUDbXY8o-gnBDf3tlNOCbQ2/view?usp=drivesdk',
     notes: 'Scientific Assistant in IMD / Electronics & Telecom'
@@ -292,7 +273,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'Early December 2026',
-    result: 'Pending',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/19PvR2c0hfaz31ck8zSS47SW6QeJJrE--/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1TOHmXKonxVo9n21O_ekl1MGoE5xniaJi/view?usp=drivesdk',
     notes: ''
@@ -311,7 +292,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'Early December 2026',
-    result: 'Pending',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/1-WBKx6sW8uycHvyUPmE-5ALbpgT5FjsY/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1jACCDvjRaBR2-BiGHQ2HtGJqpr7mwqBH/view?usp=drivesdk',
     notes: 'Telangana Grameena Bank'
@@ -351,7 +332,7 @@ export const INITIAL_EXAMS: Exam[] = [
     admitCard: 'Downloaded',
     status: 'Completed',
     expectedResultDate: 'Early January 2027',
-    result: 'Pending',
+    result: 'Not Qualified',
     applicationUrl: 'https://drive.google.com/file/d/17PozcqJcziUy7miOE8jxYMZmBH7TPvSF/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1T3EwAUqfmdtu6D4nmNoAXgoFUhRjSWGl/view?usp=drivesdk',
     notes:

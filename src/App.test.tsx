@@ -24,14 +24,14 @@ describe('App integration', () => {
     container.remove();
   });
 
-  it('renders Exam Command Center with 23 exams and switches views cleanly', async () => {
+  it('renders Exam Command Center with 22 exams and switches views cleanly', async () => {
     await act(async () => {
       root.render(<App />);
     });
 
     expect(container.textContent).toContain('EXAM COMMAND CENTER');
-    expect(container.textContent).toContain('IBPS RRB Office Assistant');
-    expect(container.textContent).toContain('23 / 23 exams');
+    expect(container.textContent).toContain('UPSC EPFO (APFC / EO-AO)');
+    expect(container.textContent).toContain('22 / 22 exams');
 
     const cardsTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
       el.textContent?.includes('Cards')
@@ -66,7 +66,7 @@ describe('App integration', () => {
       searchInput.dispatchEvent(new Event('input', { bubbles: true }));
     });
 
-    expect(container.textContent).toContain('1 / 23 exams');
+    expect(container.textContent).toContain('1 / 22 exams');
 
     const addBtn = container.querySelector('#btnAddExam') as HTMLButtonElement;
     await act(async () => {
@@ -117,7 +117,7 @@ describe('App integration', () => {
       await new Promise((r) => setTimeout(r, 30));
     });
 
-    expect(container.textContent).toContain('24 / 24 exams');
+    expect(container.textContent).toContain('23 / 23 exams');
     expect(container.textContent).toContain('ISRO ICRB');
 
     const driveSyncBtn = container.querySelector('#btnOpenDriveSyncSettings') as HTMLButtonElement;
