@@ -1,6 +1,9 @@
 import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
+export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
+export const DATA_REVISION = '2026-12-15-r2';
+export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
 export const DEFAULT_ICON_PATH = './icon.png';

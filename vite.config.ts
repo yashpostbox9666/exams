@@ -32,11 +32,14 @@ function pwaPrecachePlugin(): Plugin {
       };
 
       const precacheUrls = Array.from(new Set(['./', ...collectFiles(distDir)]));
+      const buildCacheName = `exam-command-center-${Date.now().toString(36)}`;
       const swTemplate = fs.readFileSync(swPath, 'utf8');
-      const updated = swTemplate.replace(
-        'const PRECACHE_URLS = [\'./\', \'./index.html\', \'./manifest.webmanifest\', \'./icon.png\', \'./avatar.jpg\', \'./backdrop.jpg\'];',
-        `const PRECACHE_URLS = ${JSON.stringify(precacheUrls)};`
-      );
+      const updated = swTemplate
+        .replace(/const CACHE_NAME = '[^']+';/, `const CACHE_NAME = '${buildCacheName}';`)
+        .replace(
+          'const PRECACHE_URLS = [\'./\', \'./index.html\', \'./manifest.webmanifest\', \'./icon.png\', \'./avatar.jpg\', \'./backdrop.jpg\'];',
+          `const PRECACHE_URLS = ${JSON.stringify(precacheUrls)};`
+        );
       fs.writeFileSync(swPath, updated, 'utf8');
     }
   };

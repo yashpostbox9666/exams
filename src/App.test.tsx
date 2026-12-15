@@ -127,4 +127,64 @@ describe('App integration', () => {
     expect(container.querySelector('#driveSyncModal')).not.toBeNull();
     expect(container.textContent).toContain('Hourly Google Drive Verification');
   });
+
+  it('auto-migrates stale pre-revision localStorage data while preserving custom exams', async () => {
+    const staleCached = [
+      {
+        id: 'ex-23',
+        name: 'Coal India Limited (CIL) MT',
+        category: 'Engineering / PSU',
+        stage: 'CBT',
+        examDateText: 'August 24, 2026',
+        startDate: '2026-08-24',
+        shiftTime: '',
+        centre: '',
+        regNumber: 'CIL20260263673',
+        rollNumber: '',
+        admitCard: 'Downloaded',
+        status: 'Completed',
+        expectedResultDate: 'TBA',
+        result: 'Pending',
+        applicationUrl: '',
+        callLetterUrl: '',
+        notes: ''
+      },
+      {
+        id: 'ex-1799999999999',
+        name: 'Custom Local Exam',
+        category: 'Other',
+        stage: 'Prelims',
+        examDateText: 'May 10, 2027',
+        startDate: '2027-05-10',
+        shiftTime: '',
+        centre: 'Hyderabad',
+        regNumber: 'CUST123',
+        rollNumber: '',
+        admitCard: 'Not Released',
+        status: 'Upcoming',
+        expectedResultDate: 'June 2027',
+        result: 'Pending',
+        applicationUrl: '',
+        callLetterUrl: '',
+        notes: ''
+      }
+    ];
+    localStorage.setItem('yashwanth_exam_tracker_v2_cinematic', JSON.stringify(staleCached));
+
+    await act(async () => {
+      root.render(<App />);
+    });
+
+    expect(container.textContent).toContain('23 / 23 exams');
+    expect(container.textContent).toContain('UPSC EPFO (APFC / EO-AO)');
+    expect(container.textContent).not.toContain('Coal India Limited (CIL) MT');
+    const cardsTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
+      el.textContent?.includes('Cards')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      cardsTab?.click();
+    });
+    expect(container.textContent).toContain('Custom Local Exam');
+    expect(container.textContent).not.toContain('Coal India Limited (CIL) MT');
+  });
 });

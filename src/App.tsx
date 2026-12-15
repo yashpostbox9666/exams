@@ -17,10 +17,13 @@ import { DriveSyncModal } from './components/modals/DriveSyncModal';
 import { ExamModal } from './components/modals/ExamModal';
 import { HomeScreenModal } from './components/modals/HomeScreenModal';
 import {
+  DATA_REVISION,
+  DATA_REVISION_KEY,
   DEFAULT_AVATAR_PATH,
   DEFAULT_BACKDROP_PATH,
   DEFAULT_ICON_PATH,
   INITIAL_EXAMS,
+  KNOWN_SEEDED_EXAM_IDS,
   PHOTO_STORAGE_KEY,
   STORAGE_KEY
 } from './data/exams';
@@ -65,13 +68,26 @@ interface BeforeInstallPromptEvent extends Event {
 
 function loadSavedExams(): Exam[] {
   try {
+    const savedRevision = localStorage.getItem(DATA_REVISION_KEY);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed as Exam[];
+        if (savedRevision === DATA_REVISION) {
+          return parsed as Exam[];
+        }
+        // Refresh seeded exams when a newer DATA_REVISION is deployed on GitHub/Vercel,
+        // while preserving any custom exams added directly on this device.
+        const customExams = (parsed as Exam[]).filter(
+          (ex) => ex && typeof ex.id === 'string' && !KNOWN_SEEDED_EXAM_IDS.has(ex.id)
+        );
+        const migrated = [...structuredClone(INITIAL_EXAMS), ...customExams];
+        localStorage.setItem(DATA_REVISION_KEY, DATA_REVISION);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
       }
     }
+    localStorage.setItem(DATA_REVISION_KEY, DATA_REVISION);
   } catch {
     // Ignore storage read errors
   }
@@ -745,6 +761,11 @@ export function App() {
   const handleResetDefaults = () => {
     const fresh = structuredClone(INITIAL_EXAMS);
     setExams(fresh);
+    try {
+      localStorage.setItem(DATA_REVISION_KEY, DATA_REVISION);
+    } catch {
+      // Ignore storage write errors
+    }
     const cal = getInitialCalendarState(fresh);
     setCalendarYear(cal.year);
     setCalendarMonth(cal.month);
