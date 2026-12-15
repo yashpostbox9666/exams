@@ -30,11 +30,11 @@ describe('examHelpers', () => {
 
   it('picks nearest upcoming exam for spotlight and initial calendar month', () => {
     const next = getNextSpotlightExam(INITIAL_EXAMS, '2026-12-09');
-    expect(next?.id).toBe('ex-14');
-    expect(next?.name).toBe('IBPS RRB Office Assistant');
+    expect(next?.id).toBe('ex-15');
+    expect(next?.name).toBe('UPSC EPFO (APFC / EO-AO)');
 
     const cal = getInitialCalendarState(INITIAL_EXAMS, '2026-12-09');
-    expect(cal).toEqual({ year: 2026, month: 11, selectedDate: '2026-12-12' });
+    expect(cal).toEqual({ year: 2026, month: 11, selectedDate: '2026-12-20' });
 
     const cal2027 = getInitialCalendarState(INITIAL_EXAMS, '2027-01-20');
     expect(cal2027).toEqual({ year: 2027, month: 1, selectedDate: '2027-02-06' });
@@ -53,7 +53,7 @@ describe('examHelpers', () => {
       sort: 'dateAsc'
     });
     expect(upcomingOnly.every((e) => e.status === 'Upcoming' || e.status === 'Applied')).toBe(true);
-    expect(upcomingOnly[0].startDate).toBe('2026-12-12');
+    expect(upcomingOnly[0].startDate).toBe('2026-12-20');
 
     const gateSearch = filterAndSortExams(INITIAL_EXAMS, {
       search: 'M144C72',
@@ -68,8 +68,8 @@ describe('examHelpers', () => {
   it('computes KPI totals matching the 23 synced exams', () => {
     const kpi = computeExamKPIs(INITIAL_EXAMS);
     expect(kpi.total).toBe(23);
-    expect(kpi.completed).toBe(13);
-    expect(kpi.upcoming).toBe(10);
+    expect(kpi.completed).toBe(14);
+    expect(kpi.upcoming).toBe(9);
     expect(kpi.awaited).toBe(6);
     expect(kpi.appCount).toBe(22);
     expect(kpi.callLetterCount).toBe(15);

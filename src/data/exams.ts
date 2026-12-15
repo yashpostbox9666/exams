@@ -349,7 +349,7 @@ export const INITIAL_EXAMS: Exam[] = [
     regNumber: '2750118060',
     rollNumber: '2587026554',
     admitCard: 'Downloaded',
-    status: 'Upcoming',
+    status: 'Completed',
     expectedResultDate: 'Early January 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/17PozcqJcziUy7miOE8jxYMZmBH7TPvSF/view?usp=drivesdk',
