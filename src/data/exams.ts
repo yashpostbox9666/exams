@@ -2,7 +2,7 @@ import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
 export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
-export const DATA_REVISION = '2026-12-17-r4';
+export const DATA_REVISION = '2026-12-17-r5';
 export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
@@ -444,19 +444,21 @@ export const INITIAL_EXAMS: Exam[] = [
     name: 'CWC Junior Executive (General)',
     category: 'Engineering / PSU',
     stage: 'Online Examination / CBT (Post Code 7)',
-    examDateText: 'Applied Nov 15, 2026 (Exam TBA)',
-    startDate: '2027-01-15',
-    shiftTime: '',
-    centre: 'Pref 1: Hyderabad (Telangana)',
+    examDateText: 'December 31, 2026 (Thursday)',
+    startDate: '2026-12-31',
+    shiftTime: 'Reporting: 01:00 PM (Reach 15 mins early)',
+    centre:
+      'iON Digital Zone iDZ 1 Keesara, Vasanta Vibrance Pvt Ltd, Keesara Dayara Village, Keesara Mandal, Medchal-Malkajgiri, Hyderabad 501301 (Venue Code: 16233)',
     regNumber: '869217092',
-    rollNumber: '',
-    admitCard: 'Not Released',
-    status: 'Applied',
+    rollNumber: '2151003283',
+    admitCard: 'Downloaded',
+    status: 'Upcoming',
     expectedResultDate: 'Early 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/15tvZPaH-Wxtp6tfS0742POGayUgglnvf/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'Central Warehousing Corporation'
+    notes:
+      'Central Warehousing Corporation. Call letter downloaded (login password kept private in PDF). IMPORTANT: Affix recent POSTCARD size (4"×6") colour photo showing face, both ears & shoulders (candidate + invigilator sign across it). Bring original valid Photo ID + photocopy stapled to call letter, ballpoint pen (+ optional ink stamp pad). Light half-sleeve clothes & slippers/sandals advised (no shoes/socks, big buttons, or metal items). Sign & put Left Thumb Impression in front of invigilator only.'
   },
   {
     id: 'ex-20',
