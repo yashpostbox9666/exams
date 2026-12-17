@@ -128,9 +128,9 @@ export function App() {
   const [isCheckingDrive, setIsCheckingDrive] = useState(false);
   const [, setClockTick] = useState(0);
 
-  const [view, setView] = useState<ViewMode>('calendar');
+  const [view, setView] = useState<ViewMode>('cards');
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('Upcoming');
   const [categoryFilter, setCategoryFilter] = useState<ExamCategory | 'All'>('All');
   const [sort, setSort] = useState<SortOption>('dateAsc');
 
@@ -815,7 +815,7 @@ export function App() {
         }}
       />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+      <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
         <SpotlightHero
           nextExam={nextExam}
           profilePhoto={profilePhoto}
@@ -831,19 +831,6 @@ export function App() {
             setExamModalOpen(true);
           }}
         />
-
-        <QuickDropBanner
-          isParsingDrop={isParsingDrop}
-          parsingStatusText={parsingStatusText}
-          onDropFiles={(files) => void processDroppedExamFiles(files, true)}
-          driveConfig={driveConfig}
-          localDirHandle={localDirHandle}
-          isCheckingDrive={isCheckingDrive}
-          onCheckDriveNow={() => void handleRunDriveCheck(true)}
-          onOpenDriveSyncModal={() => setDriveSyncOpen(true)}
-        />
-
-        <QuickLinksHub />
 
         <KpiGrid
           exams={exams}
@@ -865,6 +852,33 @@ export function App() {
           filteredCount={filteredExams.length}
           totalCount={exams.length}
         />
+
+        <div className="flex items-center justify-between gap-2 px-0.5 pt-1">
+          <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+            {statusFilter === 'Upcoming'
+              ? `Upcoming Exams (${filteredExams.length})`
+              : statusFilter === 'All'
+                ? `All Exams (${filteredExams.length})`
+                : `${statusFilter === 'HasCallLetter' ? 'Has Call Letter' : statusFilter} (${filteredExams.length})`}
+          </h2>
+          {statusFilter === 'Upcoming' ? (
+            <button
+              type="button"
+              onClick={() => setStatusFilter('All')}
+              className="text-xs font-semibold text-blue-800 hover:text-blue-950 underline underline-offset-2 cursor-pointer"
+            >
+              Show all {exams.length} →
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setStatusFilter('Upcoming')}
+              className="text-xs font-semibold text-orange-700 hover:text-orange-900 underline underline-offset-2 cursor-pointer"
+            >
+              ← Back to Upcoming
+            </button>
+          )}
+        </div>
 
         <section id="mainContent" aria-live="polite">
           {view === 'calendar' && (
@@ -965,6 +979,23 @@ export function App() {
 
           {view === 'vault' && <VaultView exams={filteredExams} onResetFilters={handleResetFilters} />}
         </section>
+
+        <div className="pt-2 space-y-3">
+          <div className="px-0.5 text-[11px] font-semibold uppercase tracking-widest text-slate-700">
+            Tools, Auto-Detect Upload &amp; Drive Links
+          </div>
+          <QuickDropBanner
+            isParsingDrop={isParsingDrop}
+            parsingStatusText={parsingStatusText}
+            onDropFiles={(files) => void processDroppedExamFiles(files, true)}
+            driveConfig={driveConfig}
+            localDirHandle={localDirHandle}
+            isCheckingDrive={isCheckingDrive}
+            onCheckDriveNow={() => void handleRunDriveCheck(true)}
+            onOpenDriveSyncModal={() => setDriveSyncOpen(true)}
+          />
+          <QuickLinksHub />
+        </div>
       </main>
 
       <ExamModal

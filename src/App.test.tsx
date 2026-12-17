@@ -24,24 +24,25 @@ describe('App integration', () => {
     container.remove();
   });
 
-  it('renders Exam Command Center with 22 exams and switches views cleanly', async () => {
+  it('renders Exam Command Center showing upcoming exams first and switches views cleanly', async () => {
     await act(async () => {
       root.render(<App />);
     });
 
     expect(container.textContent).toContain('EXAM COMMAND CENTER');
     expect(container.textContent).toContain('UPSC EPFO (APFC / EO-AO)');
-    expect(container.textContent).toContain('22 / 22 exams');
-
-    const cardsTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
-      el.textContent?.includes('Cards')
-    ) as HTMLButtonElement | undefined;
-    expect(cardsTab).toBeDefined();
-
-    await act(async () => {
-      cardsTab?.click();
-    });
+    expect(container.textContent).toContain('Upcoming Exams (9)');
+    expect(container.textContent).toContain('9 / 22 exams');
     expect(container.textContent).toContain('GATE EC Paper 2027');
+
+    const showAllBtn = Array.from(container.querySelectorAll('button')).find((el) =>
+      el.textContent?.includes('Show all 22')
+    ) as HTMLButtonElement | undefined;
+    expect(showAllBtn).toBeDefined();
+    await act(async () => {
+      showAllBtn?.click();
+    });
+    expect(container.textContent).toContain('22 / 22 exams');
 
     const vaultTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
       el.textContent?.includes('Vault')
@@ -117,7 +118,7 @@ describe('App integration', () => {
       await new Promise((r) => setTimeout(r, 30));
     });
 
-    expect(container.textContent).toContain('23 / 23 exams');
+    expect(container.textContent).toContain('10 / 23 exams');
     expect(container.textContent).toContain('ISRO ICRB');
 
     const driveSyncBtn = container.querySelector('#btnOpenDriveSyncSettings') as HTMLButtonElement;
@@ -175,16 +176,9 @@ describe('App integration', () => {
       root.render(<App />);
     });
 
-    expect(container.textContent).toContain('23 / 23 exams');
+    expect(container.textContent).toContain('10 / 23 exams');
     expect(container.textContent).toContain('UPSC EPFO (APFC / EO-AO)');
     expect(container.textContent).not.toContain('Coal India Limited (CIL) MT');
-    const cardsTab = Array.from(container.querySelectorAll('[role="tab"]')).find((el) =>
-      el.textContent?.includes('Cards')
-    ) as HTMLButtonElement | undefined;
-    await act(async () => {
-      cardsTab?.click();
-    });
     expect(container.textContent).toContain('Custom Local Exam');
-    expect(container.textContent).not.toContain('Coal India Limited (CIL) MT');
   });
 });
