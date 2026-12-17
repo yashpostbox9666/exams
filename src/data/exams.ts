@@ -2,7 +2,7 @@ import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
 export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
-export const DATA_REVISION = '2026-12-17-r6';
+export const DATA_REVISION = '2026-12-17-r7';
 export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
@@ -360,7 +360,7 @@ export const INITIAL_EXAMS: Exam[] = [
     expectedResultDate: 'February – March 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1CfVnOvwmBRmdHf5zfOaffLA2jMdlMRsu/view?usp=drivesdk',
-    callLetterUrl: '',
+    callLetterUrl: 'https://drive.google.com/file/d/1qRY-DIWge1OezGDPFt0QM2f49r9KisnG/view?usp=drivesdk',
     admitCardPortalUrl: 'https://upsconline.nic.in/eadmitcard/',
     admitCardPortalLabel: 'Download e-Admit Card',
     notes:
@@ -404,7 +404,7 @@ export const INITIAL_EXAMS: Exam[] = [
     expectedResultDate: 'May – June 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1kuTCuwP4g1_Yn7yfrYnfq8tXC_kWM6JO/view?usp=drivesdk',
-    callLetterUrl: '',
+    callLetterUrl: 'https://drive.google.com/file/d/1dju8HqPKbMRwY4M_pOMDKlSDRFUzh6ag/view?usp=drivesdk',
     admitCardPortalUrl: 'https://www.rrbbangalore.gov.in/',
     admitCardPortalLabel: 'RRB Bengaluru E-Call Letter',
     notes:
@@ -471,7 +471,7 @@ export const INITIAL_EXAMS: Exam[] = [
     expectedResultDate: 'Early 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/15tvZPaH-Wxtp6tfS0742POGayUgglnvf/view?usp=drivesdk',
-    callLetterUrl: '',
+    callLetterUrl: 'https://drive.google.com/file/d/1l7rJjEhPjWkMQdP2e1Hmqg3Psi1HgBGR/view?usp=drivesdk',
     admitCardPortalUrl: 'https://www.cwceportal.com/',
     admitCardPortalLabel: 'Download CWC Call Letter',
     notes:

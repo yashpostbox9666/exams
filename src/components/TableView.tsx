@@ -128,23 +128,6 @@ export function TableView({
                       >
                         <Paperclip className="w-3 h-3" /> Local Admit
                       </button>
-                    ) : isSafeUrl(ex.admitCardPortalUrl) ? (
-                      <a
-                        href={ex.admitCardPortalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={ex.admitCardPortalLabel || 'Open official admit card portal'}
-                        className={`inline-flex items-center gap-1 text-[11px] font-medium ${
-                          ex.admitCard === 'Downloaded' || ex.admitCard === 'Available'
-                            ? 'text-emerald-700 hover:text-emerald-800'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <Ticket className="w-3 h-3" />{' '}
-                        {ex.admitCard === 'Downloaded' || ex.admitCard === 'Available'
-                          ? 'Call Letter PDF'
-                          : ex.admitCard}
-                      </a>
                     ) : (
                       <span className="text-[11px] text-slate-500">— {ex.admitCard}</span>
                     )}

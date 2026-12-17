@@ -157,38 +157,19 @@ export function SpotlightHero({
                   <Ticket className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Call Letter</span>
                 </a>
-              ) : nextExam.localCallLetterFileId ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    nextExam.localCallLetterFileId &&
-                    void openLocalAttachmentInNewTab(nextExam.localCallLetterFileId)
-                  }
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
-                >
-                  <Paperclip className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Local Call Letter</span>
-                </button>
               ) : (
-                isSafeUrl(nextExam.admitCardPortalUrl) && (
-                  <a
-                    href={nextExam.admitCardPortalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={nextExam.admitCardPortalLabel || 'Open official admit card portal'}
-                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-xl border transition-colors ${
-                      nextExam.admitCard === 'Downloaded' || nextExam.admitCard === 'Available'
-                        ? 'bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 border-emerald-500/35'
-                        : 'bg-white/80 hover:bg-white text-slate-700 border-slate-300/80'
-                    }`}
+                nextExam.localCallLetterFileId && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      nextExam.localCallLetterFileId &&
+                      void openLocalAttachmentInNewTab(nextExam.localCallLetterFileId)
+                    }
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
                   >
-                    <Ticket className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">
-                      {nextExam.admitCard === 'Downloaded' || nextExam.admitCard === 'Available'
-                        ? 'Call Letter PDF'
-                        : nextExam.admitCard}
-                    </span>
-                  </a>
+                    <Paperclip className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Local Call Letter</span>
+                  </button>
                 )
               )}
             </div>
