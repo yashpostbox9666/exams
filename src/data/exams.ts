@@ -2,7 +2,7 @@ import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
 export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
-export const DATA_REVISION = '2026-12-15-r2';
+export const DATA_REVISION = '2026-12-17-r3';
 export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
@@ -384,19 +384,20 @@ export const INITIAL_EXAMS: Exam[] = [
     name: 'RRB NTPC Graduate (CEN 06/2026)',
     category: 'SSC & Railways',
     stage: 'CBT-1 (RRB Bengaluru)',
-    examDateText: 'Early 2027 (Expected Jan – Mar 2027)',
-    startDate: '2027-01-01',
-    shiftTime: '',
-    centre: 'Nearest Stn: Secunderabad Jn (RRB Bengaluru)',
+    examDateText: 'December 23, 2026 (Wednesday)',
+    startDate: '2026-12-23',
+    shiftTime: 'Shift 2 • 12:45 PM – 02:15 PM (Reporting: 11:15 AM, Gate Closes: 12:15 PM)',
+    centre: 'Hyderabad, Telangana (City Allotted — Exact venue on e-call letter 4 days prior)',
     regNumber: 'C62628664170',
     rollNumber: '',
     admitCard: 'Not Released',
-    status: 'Applied',
+    status: 'Upcoming',
     expectedResultDate: 'May – June 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1kuTCuwP4g1_Yn7yfrYnfq8tXC_kWM6JO/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'Free rail travel pass opted'
+    notes:
+      'City & Date Intimation Slip issued (NOT e-call letter). E-call letter & exact venue available Dec 19, 2026 (4 days prior). Free SC/ST Travel Pass valid Dec 20–26, 2026 (Secunderabad Jn ↔ Hyderabad; Cert: CND021917243131, Ref: 62611410004903). Carry 2 original photo IDs (incl. Aadhaar, unlocked) + original SC/ST cert for travel. Note: Same date as SSC CHSL Tier-I (Dec 23, 2026) — verify shift clash!'
   },
   {
     id: 'ex-18',

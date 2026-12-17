@@ -62,7 +62,7 @@ describe('App integration', () => {
 
     await act(async () => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-      setter?.call(searchInput, 'GATE');
+      setter?.call(searchInput, 'GATE EC');
       searchInput.dispatchEvent(new Event('input', { bubbles: true }));
     });
 
