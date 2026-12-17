@@ -111,6 +111,7 @@ export function ExamModal({
     if (!trimmedName) return;
 
     onSave({
+      ...editingExam,
       id: editingExam?.id || `ex-${Date.now()}`,
       name: trimmedName,
       stage: form.stage.trim(),

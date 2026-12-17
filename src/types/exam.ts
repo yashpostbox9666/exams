@@ -41,6 +41,8 @@ export interface Exam {
   result: ResultStatus;
   applicationUrl: string;
   callLetterUrl: string;
+  admitCardPortalUrl?: string;
+  admitCardPortalLabel?: string;
   notes: string;
   localAppFileId?: string;
   localAppFileName?: string;

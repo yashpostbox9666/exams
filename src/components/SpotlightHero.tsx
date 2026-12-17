@@ -1,4 +1,4 @@
-import { Calendar, Camera, FileText, MapPin, Paperclip, Pencil, Plus, Ticket } from 'lucide-react';
+import { Calendar, Camera, Download, FileText, MapPin, Paperclip, Pencil, Plus, Ticket } from 'lucide-react';
 import type { Exam } from '../types/exam';
 import { getDaysUntil, isSafeUrl } from '../utils/examHelpers';
 import { openLocalAttachmentInNewTab } from '../utils/localFileStore';
@@ -157,19 +157,29 @@ export function SpotlightHero({
                   <Ticket className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Call Letter</span>
                 </a>
+              ) : nextExam.localCallLetterFileId ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    nextExam.localCallLetterFileId &&
+                    void openLocalAttachmentInNewTab(nextExam.localCallLetterFileId)
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
+                >
+                  <Paperclip className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Local Call Letter</span>
+                </button>
               ) : (
-                nextExam.localCallLetterFileId && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      nextExam.localCallLetterFileId &&
-                      void openLocalAttachmentInNewTab(nextExam.localCallLetterFileId)
-                    }
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors cursor-pointer"
+                isSafeUrl(nextExam.admitCardPortalUrl) && (
+                  <a
+                    href={nextExam.admitCardPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors"
                   >
-                    <Paperclip className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">Local Call Letter</span>
-                  </button>
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{nextExam.admitCardPortalLabel || 'Download Portal'}</span>
+                  </a>
                 )
               )}
             </div>

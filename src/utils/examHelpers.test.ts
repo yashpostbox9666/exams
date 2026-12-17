@@ -37,7 +37,7 @@ describe('examHelpers', () => {
     expect(cal).toEqual({ year: 2026, month: 11, selectedDate: '2026-12-20' });
 
     const cal2027 = getInitialCalendarState(INITIAL_EXAMS, '2027-01-20');
-    expect(cal2027).toEqual({ year: 2027, month: 1, selectedDate: '2027-02-06' });
+    expect(cal2027).toEqual({ year: 2027, month: 1, selectedDate: '2027-02-01' });
   });
 
   it('formats YYYY-MM-DD into readable examDateText', () => {

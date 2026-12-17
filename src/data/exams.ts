@@ -2,7 +2,7 @@ import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
 export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
-export const DATA_REVISION = '2026-12-17-r5';
+export const DATA_REVISION = '2026-12-17-r6';
 export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
@@ -317,8 +317,10 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/17Pm8YkGIGI3Vim4eYhuE90YxcSml5uLi/view?usp=drivesdk',
     callLetterUrl: 'https://drive.google.com/file/d/1WszCjoIOd03RWuzPzQLv5TVWDW-9HAXD/view?usp=drivesdk',
+    admitCardPortalUrl: 'https://ssc.gov.in/',
+    admitCardPortalLabel: 'SSC Admit Card Portal',
     notes:
-      'Application Accepted — Admission Certificate status confirmed for Dec 23, 2026 in Hyderabad. Full admit card link can be updated once released.'
+      'Application Accepted — Admission Certificate status confirmed for Dec 23, 2026 in Hyderabad. Final admit cards release 2–3 days prior (Dec 20–21, 2026) on ssc.gov.in. Check shift timing against RRB NTPC Graduate Shift 2!'
   },
   {
     id: 'ex-14',
@@ -359,6 +361,8 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1CfVnOvwmBRmdHf5zfOaffLA2jMdlMRsu/view?usp=drivesdk',
     callLetterUrl: '',
+    admitCardPortalUrl: 'https://upsconline.nic.in/eadmitcard/',
+    admitCardPortalLabel: 'Download e-Admit Card',
     notes:
       'e-Admit Card downloaded (ORA/10/002/APFC/2026 • Vacancy No. 26085201722 • 80 APFC vacancies). Black ballpoint pen MANDATORY for OMR sheet. Bring printed e-Admit Card + original Aadhaar card (xxxx4671). No bags/phones/smartwatches (simple wrist watch allowed); transparent water bottle only. Preserve e-Admit Card until final result. No marking on e-Admit Card.'
   },
@@ -367,19 +371,22 @@ export const INITIAL_EXAMS: Exam[] = [
     name: 'BEL Probationary Engineer',
     category: 'Engineering / PSU',
     stage: 'Computer Based Test (CBT • Electronics)',
-    examDateText: 'December 22, 2026 (Tentative)',
+    examDateText: 'December 22, 2026 (Tuesday)',
     startDate: '2026-12-22',
     shiftTime: '',
     centre: 'Pref 1: Hyderabad (Interview Pref: Bangalore)',
     regNumber: 'BEL26015644',
     rollNumber: '',
-    admitCard: 'Not Released',
+    admitCard: 'Available',
     status: 'Upcoming',
     expectedResultDate: 'January 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1S_yByECTtmKzNH2zTUSz03pQNNCZ3UMO/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'Posting Pref 1: Hyderabad / Ibrahimpatnam'
+    admitCardPortalUrl: 'https://bel-india.in/',
+    admitCardPortalLabel: 'Download BEL Call Letter',
+    notes:
+      'E-Admit Card released Dec 8, 2026 (Advt. 17556/HR/All-India/2026). Download on bel-india.in → Careers / Written Test – Shortlists. Posting Pref 1: Hyderabad / Ibrahimpatnam.'
   },
   {
     id: 'ex-17',
@@ -398,6 +405,8 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1kuTCuwP4g1_Yn7yfrYnfq8tXC_kWM6JO/view?usp=drivesdk',
     callLetterUrl: '',
+    admitCardPortalUrl: 'https://www.rrbbangalore.gov.in/',
+    admitCardPortalLabel: 'RRB Bengaluru E-Call Letter',
     notes:
       'City & Date Intimation Slip issued (NOT e-call letter). E-call letter & exact venue available Dec 19, 2026 (4 days prior). Free SC/ST Travel Pass valid Dec 20–26, 2026 (Secunderabad Jn ↔ Hyderabad; Cert: CND021917243131, Ref: 62611410004903). Carry 2 original photo IDs (incl. Aadhaar, unlocked) + original SC/ST cert for travel. Note: Same date as SSC CHSL Tier-I (Dec 23, 2026) — verify shift clash!'
   },
@@ -406,27 +415,30 @@ export const INITIAL_EXAMS: Exam[] = [
     name: 'RRB NTPC Undergraduate (CEN 07/2026)',
     category: 'SSC & Railways',
     stage: 'CBT-1 (RRB Chennai)',
-    examDateText: 'Early 2027 (Expected Jan – Mar 2027)',
-    startDate: '2027-01-01',
+    examDateText: 'January 2, 4–9 & 11, 2027 (CBT-1)',
+    startDate: '2027-01-02',
     shiftTime: '',
     centre: 'Nearest Stn: Secunderabad Jn (RRB Chennai)',
     regNumber: 'J72628664170',
     rollNumber: '',
     admitCard: 'Not Released',
-    status: 'Applied',
+    status: 'Upcoming',
     expectedResultDate: 'May – June 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1BNgp8zIF9-rPYVHoR9Xf2FAWv65lqkah/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'CEN 07/2026 • Free rail travel pass opted'
+    admitCardPortalUrl: 'https://rrb.indianrailways.gov.in/',
+    admitCardPortalLabel: 'RRB City Slip / Call Letter',
+    notes:
+      'CEN 07/2026 • Free rail travel pass opted. CBT-1 dates: Jan 2, 4, 5, 6, 7, 8, 9 & 11, 2027. City slip expected ~Dec 23, 2026 (10 days prior); e-call letter 4 days prior.'
   },
   {
     id: 'ex-19',
     name: 'RRB NTPC Station Master (CEN 08/2026)',
     category: 'SSC & Railways',
     stage: 'CBT-1 (RRB Chennai — Graduate Level)',
-    examDateText: 'Early 2027 (Expected Jan – Mar 2027)',
-    startDate: '2027-01-01',
+    examDateText: 'First Week of February 2027 (Tentative)',
+    startDate: '2027-02-01',
     shiftTime: '',
     centre: 'Nearest Stn: Secunderabad Jn (RRB Chennai)',
     regNumber: 'J82628664170',
@@ -437,7 +449,10 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1IuhUyuqs17IBBIkSdajZeMKBRlsVcQ5y/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'CEN 08/2026 • Station Master'
+    admitCardPortalUrl: 'https://www.rrbapply.gov.in/',
+    admitCardPortalLabel: 'RRB Apply Portal',
+    notes:
+      'CEN 08/2026 • Station Master (1,265 posts). CBT-1 tentatively first week of Feb 2027. City slip ~10 days prior; e-call letter 4 days prior.'
   },
   {
     id: 'ex-21',
@@ -457,6 +472,8 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/15tvZPaH-Wxtp6tfS0742POGayUgglnvf/view?usp=drivesdk',
     callLetterUrl: '',
+    admitCardPortalUrl: 'https://www.cwceportal.com/',
+    admitCardPortalLabel: 'Download CWC Call Letter',
     notes:
       'Central Warehousing Corporation. Call letter downloaded (login password kept private in PDF). IMPORTANT: Affix recent POSTCARD size (4"×6") colour photo showing face, both ears & shoulders (candidate + invigilator sign across it). Bring original valid Photo ID + photocopy stapled to call letter, ballpoint pen (+ optional ink stamp pad). Light half-sleeve clothes & slippers/sandals advised (no shoes/socks, big buttons, or metal items). Sign & put Left Thumb Impression in front of invigilator only.'
   },
@@ -477,7 +494,10 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1mt7lxzEP-RBKQIzo2bcsjopmBbJP-WMc/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'Electronics & Communication Engineering'
+    admitCardPortalUrl: 'https://gate2027.iitm.ac.in/',
+    admitCardPortalLabel: 'GATE 2027 GOAPS Portal',
+    notes:
+      'Electronics & Communication Engineering. Exam dates: Feb 6, 7, 13, 14, 20 & 21, 2027. Exam City Allotment: Jan 4, 2027. Admit Card: TBA (Jan 2027) via gate2027.iitm.ac.in (Organizing Institute: IIT Madras).'
   },
   {
     id: 'ex-22',
@@ -496,6 +516,8 @@ export const INITIAL_EXAMS: Exam[] = [
     result: 'Pending',
     applicationUrl: '',
     callLetterUrl: '',
-    notes: ''
+    admitCardPortalUrl: 'https://limbs.gov.in/ITAT/',
+    admitCardPortalLabel: 'ITAT Portal',
+    notes: 'Advt. F.301-Ad(ATD)/DR/2026-27 • Exam date & admit card still TBA.'
   }
 ];
