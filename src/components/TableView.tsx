@@ -1,4 +1,4 @@
-import { Copy, Download, FileText, Paperclip, Pencil, Ticket, Trash2 } from 'lucide-react';
+import { Copy, FileText, Paperclip, Pencil, Ticket, Trash2 } from 'lucide-react';
 import type { Exam, ExamStatus, ResultStatus } from '../types/exam';
 import { isSafeUrl, resultBadgeClass, statusBadgeClass } from '../utils/examHelpers';
 import { openLocalAttachmentInNewTab } from '../utils/localFileStore';
@@ -128,22 +128,25 @@ export function TableView({
                       >
                         <Paperclip className="w-3 h-3" /> Local Admit
                       </button>
-                    ) : (
-                      <span className="text-[11px] text-slate-500">— {ex.admitCard}</span>
-                    )}
-                    {isSafeUrl(ex.admitCardPortalUrl) && (
+                    ) : isSafeUrl(ex.admitCardPortalUrl) ? (
                       <a
                         href={ex.admitCardPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
-                          ex.admitCard === 'Available'
-                            ? 'text-orange-700 hover:text-orange-800'
-                            : 'text-slate-700 hover:text-slate-900'
+                        title={ex.admitCardPortalLabel || 'Open official admit card portal'}
+                        className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+                          ex.admitCard === 'Downloaded' || ex.admitCard === 'Available'
+                            ? 'text-emerald-700 hover:text-emerald-800'
+                            : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
-                        <Download className="w-3 h-3" /> {ex.admitCardPortalLabel || 'Portal'}
+                        <Ticket className="w-3 h-3" />{' '}
+                        {ex.admitCard === 'Downloaded' || ex.admitCard === 'Available'
+                          ? 'Call Letter PDF'
+                          : ex.admitCard}
                       </a>
+                    ) : (
+                      <span className="text-[11px] text-slate-500">— {ex.admitCard}</span>
                     )}
                   </div>
                 </td>

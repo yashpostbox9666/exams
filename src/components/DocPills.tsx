@@ -1,4 +1,4 @@
-import { Download, ExternalLink, FileText, FileX, Paperclip, Ticket } from 'lucide-react';
+import { ExternalLink, FileText, FileX, Paperclip, Ticket } from 'lucide-react';
 import type { Exam } from '../types/exam';
 import { admitCardBadgeClass, isSafeUrl } from '../utils/examHelpers';
 import { openLocalAttachmentInNewTab } from '../utils/localFileStore';
@@ -9,13 +9,7 @@ export function DocPills({ exam }: { exam: Exam }) {
   const hasLocalApp = Boolean(exam.localAppFileId);
   const hasLocalCL = Boolean(exam.localCallLetterFileId);
   const hasPortal = isSafeUrl(exam.admitCardPortalUrl);
-  const portalLabel =
-    exam.admitCardPortalLabel ||
-    (exam.admitCard === 'Available'
-      ? 'Download Call Letter'
-      : exam.admitCard === 'Downloaded'
-        ? 'Portal Re-Download'
-        : 'Official Portal');
+  const callLetterReady = exam.admitCard === 'Downloaded' || exam.admitCard === 'Available';
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -70,6 +64,22 @@ export function DocPills({ exam }: { exam: Exam }) {
           <Paperclip className="w-3 h-3" />
           <span>Local Call Letter</span>
         </button>
+      ) : hasPortal ? (
+        <a
+          href={exam.admitCardPortalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={exam.admitCardPortalLabel || 'Open official admit card portal'}
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+            callLetterReady
+              ? 'bg-emerald-500/12 hover:bg-emerald-500/25 text-emerald-700 border-emerald-500/35'
+              : admitCardBadgeClass(exam.admitCard)
+          }`}
+        >
+          <Ticket className="w-3 h-3" />
+          <span>{callLetterReady ? 'Call Letter PDF' : exam.admitCard}</span>
+          <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+        </a>
       ) : (
         <span
           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${admitCardBadgeClass(
@@ -79,23 +89,6 @@ export function DocPills({ exam }: { exam: Exam }) {
           <Ticket className="w-3 h-3" />
           <span>{exam.admitCard}</span>
         </span>
-      )}
-
-      {hasPortal && (
-        <a
-          href={exam.admitCardPortalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
-            exam.admitCard === 'Available'
-              ? 'bg-orange-500/15 hover:bg-orange-500/28 text-orange-800 border-orange-400/50'
-              : 'bg-slate-900/6 hover:bg-slate-900/14 text-slate-800 border-slate-300/85'
-          }`}
-        >
-          <Download className="w-3 h-3" />
-          <span>{portalLabel}</span>
-          <ExternalLink className="w-2.5 h-2.5 opacity-70" />
-        </a>
       )}
     </div>
   );

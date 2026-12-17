@@ -1,4 +1,4 @@
-import { Calendar, Camera, Download, FileText, MapPin, Paperclip, Pencil, Plus, Ticket } from 'lucide-react';
+import { Calendar, Camera, FileText, MapPin, Paperclip, Pencil, Plus, Ticket } from 'lucide-react';
 import type { Exam } from '../types/exam';
 import { getDaysUntil, isSafeUrl } from '../utils/examHelpers';
 import { openLocalAttachmentInNewTab } from '../utils/localFileStore';
@@ -175,10 +175,19 @@ export function SpotlightHero({
                     href={nextExam.admitCardPortalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 rounded-xl border border-emerald-500/35 transition-colors"
+                    title={nextExam.admitCardPortalLabel || 'Open official admit card portal'}
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-xl border transition-colors ${
+                      nextExam.admitCard === 'Downloaded' || nextExam.admitCard === 'Available'
+                        ? 'bg-emerald-500/12 hover:bg-emerald-500/30 text-emerald-800 border-emerald-500/35'
+                        : 'bg-white/80 hover:bg-white text-slate-700 border-slate-300/80'
+                    }`}
                   >
-                    <Download className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{nextExam.admitCardPortalLabel || 'Download Portal'}</span>
+                    <Ticket className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">
+                      {nextExam.admitCard === 'Downloaded' || nextExam.admitCard === 'Available'
+                        ? 'Call Letter PDF'
+                        : nextExam.admitCard}
+                    </span>
                   </a>
                 )
               )}
