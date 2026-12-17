@@ -2,7 +2,7 @@ import type { DriveFolder, Exam } from '../types/exam';
 
 export const STORAGE_KEY = 'yashwanth_exam_tracker_v2_cinematic';
 export const DATA_REVISION_KEY = 'yashwanth_exam_data_revision_v1';
-export const DATA_REVISION = '2026-12-17-r3';
+export const DATA_REVISION = '2026-12-17-r4';
 export const KNOWN_SEEDED_EXAM_IDS = new Set(Array.from({ length: 23 }, (_, i) => `ex-${i + 1}`));
 export const PHOTO_STORAGE_KEY = 'yashwanth_exam_profile_photo_v1';
 export const DEFAULT_AVATAR_PATH = './avatar.jpg';
@@ -345,20 +345,22 @@ export const INITIAL_EXAMS: Exam[] = [
     id: 'ex-15',
     name: 'UPSC EPFO (APFC / EO-AO)',
     category: 'UPSC & Central',
-    stage: 'Recruitment Test (RT)',
-    examDateText: 'December 20, 2026',
+    stage: 'Recruitment Test (RT) • APFC — General Ability Test (01)',
+    examDateText: 'December 20, 2026 (Sunday)',
     startDate: '2026-12-20',
-    shiftTime: '',
-    centre: 'Hyderabad (Pen-and-Paper RT)',
+    shiftTime: '11:30 AM – 01:30 PM (Reporting: 10:00 AM, Gate Closes: 11:00 AM)',
+    centre:
+      "Government Degree College, Wing 'A', Chintal Basti, Khairatabad, Opp. Shadan College Lane, Hyderabad-500004 (Centre 10 • Venue 002)",
     regNumber: 'URN 261398084113 / App 12694829900',
-    rollNumber: '',
-    admitCard: 'Not Released',
+    rollNumber: '1119344',
+    admitCard: 'Downloaded',
     status: 'Upcoming',
     expectedResultDate: 'February – March 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1CfVnOvwmBRmdHf5zfOaffLA2jMdlMRsu/view?usp=drivesdk',
     callLetterUrl: '',
-    notes: 'Single-day pen-and-paper RT'
+    notes:
+      'e-Admit Card downloaded (ORA/10/002/APFC/2026 • Vacancy No. 26085201722 • 80 APFC vacancies). Black ballpoint pen MANDATORY for OMR sheet. Bring printed e-Admit Card + original Aadhaar card (xxxx4671). No bags/phones/smartwatches (simple wrist watch allowed); transparent water bottle only. Preserve e-Admit Card until final result. No marking on e-Admit Card.'
   },
   {
     id: 'ex-16',
