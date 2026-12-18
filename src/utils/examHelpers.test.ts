@@ -72,7 +72,7 @@ describe('examHelpers', () => {
     expect(kpi.upcoming).toBe(9);
     expect(kpi.awaited).toBe(3);
     expect(kpi.appCount).toBe(21);
-    expect(kpi.callLetterCount).toBe(17);
+    expect(kpi.callLetterCount).toBe(18);
   });
 
   it('exports valid CSV with escaped quotes and parses JSON backups safely', () => {

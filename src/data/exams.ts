@@ -370,23 +370,24 @@ export const INITIAL_EXAMS: Exam[] = [
     id: 'ex-16',
     name: 'BEL Probationary Engineer',
     category: 'Engineering / PSU',
-    stage: 'Computer Based Test (CBT • Electronics)',
+    stage: 'Computer Based Test (CBT • Electronics • Post Code 01)',
     examDateText: 'December 22, 2026 (Tuesday)',
     startDate: '2026-12-22',
-    shiftTime: '',
-    centre: 'Pref 1: Hyderabad (Interview Pref: Bangalore)',
+    shiftTime: '02:00 PM – 04:00 PM (Reporting: 12:30 PM, Gate Closes: 01:30 PM)',
+    centre:
+      'iON Digital Zone iDZ Bandlaguda, Mahaveer Institute of Science and Technology, Beside Auroras Scientific, Technological and Research Academy, Vyasa Puri, Chandrayangutta To Kattedan Road, Bandlaguda, Hyderabad, Telangana - 500005',
     regNumber: 'BEL26015644',
-    rollNumber: '',
-    admitCard: 'Available',
+    rollNumber: '26621880100029',
+    admitCard: 'Downloaded',
     status: 'Upcoming',
     expectedResultDate: 'January 2027',
     result: 'Pending',
     applicationUrl: 'https://drive.google.com/file/d/1S_yByECTtmKzNH2zTUSz03pQNNCZ3UMO/view?usp=drivesdk',
-    callLetterUrl: '',
+    callLetterUrl: 'https://drive.google.com/file/d/1zJAtssnxyfLACPksT9wqa4JcDGlz2pBh/view?usp=drivesdk',
     admitCardPortalUrl: 'https://bel-india.in/',
     admitCardPortalLabel: 'Download BEL Call Letter',
     notes:
-      'E-Admit Card released Dec 8, 2026 (Advt. 17556/HR/All-India/2026). Download on bel-india.in → Careers / Written Test – Shortlists. Posting Pref 1: Hyderabad / Ibrahimpatnam.'
+      'E-Admit Card downloaded (Advt. 17556/HR/All-India/2026). 120 mins, 125 Qs (100 Tech + 25 Aptitude), +1 / −0.25 negative marking. CAUTION: "Answered and Marked for Review" is NOT evaluated. Bring printed E-Admit Card + original valid Photo ID + 2 extra passport-size photos. No wrist watches/phones/bags. Biometrics before & after exam. Response sheet/key 5 days post-CBT (Dec 27). Keep digital copy for interview. Posting Pref 1: Hyderabad / Ibrahimpatnam.'
   },
   {
     id: 'ex-17',

@@ -186,6 +186,7 @@ export function App() {
   const isOwnerRef = useRef(isOwner);
   const cloudSeededRef = useRef(false);
   const cloudEmptyConfirmedRef = useRef(false);
+  const belPatchAttemptedRef = useRef(false);
   isOwnerRef.current = isOwner;
 
   // Toasts
@@ -369,6 +370,34 @@ export function App() {
       cloudSeededRef.current = false;
     });
   }, [isOwner, cloudStatus]);
+
+  // One-time surgical Firestore sync for BEL (ex-16) admit card without overwriting any other live edits
+  useEffect(() => {
+    if (!isCloudSyncEnabled() || !isOwner || cloudStatus !== 'live' || cloudEmptyConfirmedRef.current) {
+      return;
+    }
+    const belCloud = exams.find((e) => e.id === 'ex-16');
+    const belSeed = INITIAL_EXAMS.find((e) => e.id === 'ex-16');
+    if (!belCloud || !belSeed || belCloud.callLetterUrl || belPatchAttemptedRef.current) return;
+    belPatchAttemptedRef.current = true;
+    const patched: Exam = {
+      ...belCloud,
+      stage: belSeed.stage,
+      examDateText: belSeed.examDateText,
+      startDate: belSeed.startDate,
+      shiftTime: belSeed.shiftTime,
+      centre: belSeed.centre,
+      rollNumber: belSeed.rollNumber,
+      admitCard: belSeed.admitCard,
+      callLetterUrl: belSeed.callLetterUrl,
+      notes: belSeed.notes
+    };
+    void upsertCloudExam(patched)
+      .then(() => addToast('Synced BEL Probationary Engineer E-Admit Card to all devices!'))
+      .catch(() => {
+        belPatchAttemptedRef.current = false;
+      });
+  }, [isOwner, cloudStatus, exams, addToast]);
 
   // Persist Drive sync configuration
   useEffect(() => {
