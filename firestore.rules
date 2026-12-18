@@ -1,0 +1,274 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: exams
+// Document ID: examId (1..100 chars, matches ^[a-zA-Z0-9_-]+$)
+// Access Policy:
+//   - read: Publicly readable (allow read: if true) — explicitly requested
+//     so anyone visiting the public Vercel URL can view the exam calendar
+//     in real time.
+//     WARNING: Documents may include regNumber, rollNumber, centre, and
+//     notes. Review whether any sensitive identifiers should be omitted
+//     or moved to an owner-only collection before sharing the URL broadly.
+//   - create / update / delete: Owner only (verified Google/Firebase Auth
+//     email == 'yashpostbox9666@gmail.com' with email_verified == true).
+//
+// Fields (17 required, 8 optional; no extraneous fields allowed):
+//   Required:
+//     - id: string (required, immutable on update, must equal examId)
+//     - name: string (required, 1..200 chars, non-blank after trim)
+//     - category: string (required, enum: 'Banking & Insurance' |
+//         'Engineering / PSU' | 'SSC & Railways' | 'UPSC & Central' | 'Other')
+//     - stage: string (required, 0..300 chars)
+//     - examDateText: string (required, 0..150 chars)
+//     - startDate: string (required, '' or YYYY-MM-DD; format-only check,
+//         not logical calendar validation like Feb 31)
+//     - shiftTime: string (required, 0..200 chars)
+//     - centre: string (required, 0..500 chars)
+//     - regNumber: string (required, 0..120 chars)
+//     - rollNumber: string (required, 0..120 chars)
+//     - admitCard: string (required, enum: 'Not Released' | 'Available' |
+//         'Downloaded' | 'N/A')
+//     - status: string (required, enum: 'Upcoming' | 'Applied' |
+//         'Completed' | 'Skipped')
+//     - expectedResultDate: string (required, 0..120 chars)
+//     - result: string (required, enum: 'Pending' | 'Awaited' | 'Qualified' |
+//         'Selected' | 'Not Qualified')
+//     - applicationUrl: string (required, '' or http(s)://..., max 1000 chars)
+//     - callLetterUrl: string (required, '' or http(s)://..., max 1000 chars)
+//     - notes: string (required, 0..2000 chars)
+//   Optional:
+//     - admitCardPortalUrl: string (optional, '' or http(s)://..., max 1000 chars)
+//     - admitCardPortalLabel: string (optional, 0..300 chars)
+//     - localAppFileId: string (optional, 0..300 chars)
+//     - localAppFileName: string (optional, 0..300 chars)
+//     - localCallLetterFileId: string (optional, 0..300 chars)
+//     - localCallLetterFileName: string (optional, 0..300 chars)
+//     - autoDetectedSource: string (optional, 0..300 chars)
+//     - updatedAt: timestamp or string (optional, string max 60 chars)
+//
+// All other collections and nested subcollections are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is signed in with Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller is the single verified application owner.
+    // Authority is derived solely from the signed auth token, never client data.
+    function isOwner() {
+      return isAuthenticated()
+        && 'email' in request.auth.token
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email == 'yashpostbox9666@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Validate document ID format and length
+    function isValidExamId(examId) {
+      return examId is string
+        && examId.size() > 0
+        && examId.size() <= 100
+        && examId.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // Ensure all required keys exist on the resulting document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Ensure no unexpected keys exist on the resulting document
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Ensure specified immutable fields were not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a string value and enforce strict length bounds
+    function isValidString(value, minLen, maxLen) {
+      return value is string
+        && value.size() >= minLen
+        && value.size() <= maxLen;
+    }
+
+    // Validate an optional string field (if present, cannot be null and must fit bounds)
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || isValidString(data[field], 0, maxLen);
+    }
+
+    // Validate an empty string or http(s) URL (blocks javascript:/data: schemes)
+    function isValidUrlOrEmpty(value) {
+      return value is string
+        && value.size() <= 1000
+        && (value == '' || value.matches('^https?://[^\\s].*'));
+    }
+
+    // Validate an optional URL field
+    function isOptionalUrlOrEmpty(data, field) {
+      return !(field in data) || isValidUrlOrEmpty(data[field]);
+    }
+
+    // Validate YYYY-MM-DD date format or empty string.
+    // Note: regex checks format only, not calendar validity (e.g. Feb 31).
+    function isValidStartDate(value) {
+      return value is string
+        && value.size() <= 10
+        && (value == '' || value.matches('^\\d{4}-\\d{2}-\\d{2}$'));
+    }
+
+    // Validate optional updatedAt field as Firestore timestamp or bounded string
+    function isOptionalUpdatedAt(data) {
+      return !('updatedAt' in data)
+        || data.updatedAt is timestamp
+        || (data.updatedAt is string && data.updatedAt.size() <= 60);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used on BOTH create and update)
+    // ===============================================================
+
+    function requiredExamFields() {
+      return [
+        'id',
+        'name',
+        'category',
+        'stage',
+        'examDateText',
+        'startDate',
+        'shiftTime',
+        'centre',
+        'regNumber',
+        'rollNumber',
+        'admitCard',
+        'status',
+        'expectedResultDate',
+        'result',
+        'applicationUrl',
+        'callLetterUrl',
+        'notes'
+      ];
+    }
+
+    function allowedExamFields() {
+      return [
+        'id',
+        'name',
+        'category',
+        'stage',
+        'examDateText',
+        'startDate',
+        'shiftTime',
+        'centre',
+        'regNumber',
+        'rollNumber',
+        'admitCard',
+        'status',
+        'expectedResultDate',
+        'result',
+        'applicationUrl',
+        'callLetterUrl',
+        'notes',
+        'admitCardPortalUrl',
+        'admitCardPortalLabel',
+        'localAppFileId',
+        'localAppFileName',
+        'localCallLetterFileId',
+        'localCallLetterFileName',
+        'autoDetectedSource',
+        'updatedAt'
+      ];
+    }
+
+    function isValidExam(data, examId) {
+      return hasRequiredFields(data, requiredExamFields())
+        && hasOnlyAllowedFields(data, allowedExamFields())
+        // Identity consistency
+        && data.id is string
+        && data.id == examId
+        // Required non-empty title
+        && isValidString(data.name, 1, 200)
+        && data.name.trim().size() >= 1
+        // Enum validations
+        && data.category is string
+        && data.category in [
+          'Banking & Insurance',
+          'Engineering / PSU',
+          'SSC & Railways',
+          'UPSC & Central',
+          'Other'
+        ]
+        && data.admitCard is string
+        && data.admitCard in ['Not Released', 'Available', 'Downloaded', 'N/A']
+        && data.status is string
+        && data.status in ['Upcoming', 'Applied', 'Completed', 'Skipped']
+        && data.result is string
+        && data.result in ['Pending', 'Awaited', 'Qualified', 'Selected', 'Not Qualified']
+        // Date & required bounded string fields
+        && isValidStartDate(data.startDate)
+        && isValidString(data.stage, 0, 300)
+        && isValidString(data.examDateText, 0, 150)
+        && isValidString(data.shiftTime, 0, 200)
+        && isValidString(data.centre, 0, 500)
+        && isValidString(data.regNumber, 0, 120)
+        && isValidString(data.rollNumber, 0, 120)
+        && isValidString(data.expectedResultDate, 0, 120)
+        && isValidString(data.notes, 0, 2000)
+        // Required URL fields
+        && isValidUrlOrEmpty(data.applicationUrl)
+        && isValidUrlOrEmpty(data.callLetterUrl)
+        // Optional fields
+        && isOptionalUrlOrEmpty(data, 'admitCardPortalUrl')
+        && isOptionalString(data, 'admitCardPortalLabel', 300)
+        && isOptionalString(data, 'localAppFileId', 300)
+        && isOptionalString(data, 'localAppFileName', 300)
+        && isOptionalString(data, 'localCallLetterFileId', 300)
+        && isOptionalString(data, 'localCallLetterFileName', 300)
+        && isOptionalString(data, 'autoDetectedSource', 300)
+        && isOptionalUpdatedAt(data);
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+
+    match /exams/{examId} {
+      // Explicit user choice: public read-only exam calendar view
+      allow read: if true;
+
+      // Owner-only writes with full schema validation on both create and update
+      allow create: if isOwner()
+        && isValidExamId(examId)
+        && isValidExam(request.resource.data, examId);
+
+      allow update: if isOwner()
+        && isValidExamId(examId)
+        && isValidExam(request.resource.data, examId)
+        && areImmutableFieldsUnchanged(['id']);
+
+      // Owner may delete any exam document (even if legacy/malformed)
+      allow delete: if isOwner();
+    }
+
+    // Default deny everything else (including any subcollections)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

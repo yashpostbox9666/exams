@@ -1,9 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Sparkles, Upload } from 'lucide-react';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  type User
+} from 'firebase/auth';
 import { CalendarView } from './components/CalendarView';
 import { CardsView } from './components/CardsView';
 import { CommandBar } from './components/CommandBar';
-import { Header } from './components/Header';
+import { Header, type CloudSyncStatus } from './components/Header';
 import { KpiGrid } from './components/KpiGrid';
 import { QuickDropBanner } from './components/QuickDropBanner';
 import { QuickLinksHub } from './components/QuickLinksHub';
@@ -58,6 +66,19 @@ import {
   getTodayISO,
   parseImportedExamsJson
 } from './utils/examHelpers';
+import {
+  getFirebaseAuth,
+  googleProvider,
+  isCloudSyncEnabled,
+  isOwnerUser,
+  OWNER_EMAIL
+} from './lib/firebase';
+import {
+  deleteCloudExam,
+  subscribeToCloudExams,
+  syncFullExamListToCloud,
+  upsertCloudExam
+} from './utils/cloudSync';
 import { saveLocalAttachment } from './utils/localFileStore';
 import { buildStandaloneHtml, fetchAssetAsDataUrl } from './utils/standaloneExport';
 
@@ -156,6 +177,17 @@ export function App() {
   // PWA install prompt
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
+  // Cloud real-time sync & Auth
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>(() =>
+    isCloudSyncEnabled() ? 'connecting' : 'disabled'
+  );
+  const isOwner = isOwnerUser(authUser);
+  const isOwnerRef = useRef(isOwner);
+  const cloudSeededRef = useRef(false);
+  const cloudEmptyConfirmedRef = useRef(false);
+  isOwnerRef.current = isOwner;
+
   // Toasts
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -212,6 +244,131 @@ export function App() {
       return { ...prev, knownFiles: nextKnown };
     });
   }, [exams]);
+
+  const handleGoogleSignIn = useCallback(async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      addToast('Cloud sync is not configured.');
+      return;
+    }
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      const code = (err as { code?: string })?.code || '';
+      if (code === 'auth/popup-blocked') {
+        await signInWithRedirect(auth, googleProvider);
+      } else if (code === 'auth/unauthorized-domain') {
+        addToast('Add this domain in Firebase Auth → Settings → Authorized domains.');
+      } else if (code === 'auth/operation-not-allowed') {
+        addToast('Enable Google Sign-In in Firebase Console → Authentication → Sign-in method.');
+      } else if (code !== 'auth/popup-closed-by-user') {
+        addToast('Google sign-in failed. Please try again.');
+      }
+    }
+  }, [addToast]);
+
+  const handleGoogleSignOut = useCallback(async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    await signOut(auth);
+    addToast('Signed out (viewing live exams in read-only mode).');
+  }, [addToast]);
+
+  const ensureCanEdit = useCallback((): boolean => {
+    if (!isCloudSyncEnabled()) return true;
+    if (isOwnerRef.current) return true;
+    addToast(
+      authUser
+        ? `View-only account. Sign in with ${OWNER_EMAIL} to edit & sync live.`
+        : 'Sign in with Google to save & sync edits across all devices.',
+      {
+        duration: 6000,
+        actionLabel: 'Sign in',
+        onAction: () => {
+          void handleGoogleSignIn();
+        }
+      }
+    );
+    return false;
+  }, [addToast, authUser, handleGoogleSignIn]);
+
+  // Listen to Firebase Auth state & redirect results
+  useEffect(() => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+
+    void getRedirectResult(auth).catch(() => {
+      // Ignore empty redirect results
+    });
+
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setAuthUser(user);
+      if (user && isOwnerUser(user)) {
+        addToast('Live cloud sync enabled — edits sync to all devices instantly.', {
+          duration: 3500
+        });
+      } else if (user && user.email) {
+        addToast(`Signed in as ${user.email} (view-only mode).`);
+      }
+    });
+    return () => unsub();
+  }, [addToast]);
+
+  // Real-time Cloud Firestore listener (sub-second sync across all devices)
+  useEffect(() => {
+    if (!isCloudSyncEnabled()) return;
+
+    const unsub = subscribeToCloudExams(
+      (cloudExams, meta) => {
+        setCloudStatus('live');
+        if (meta.empty) {
+          if (!meta.fromCache) {
+            cloudEmptyConfirmedRef.current = true;
+            if (isOwnerRef.current && !cloudSeededRef.current) {
+              cloudSeededRef.current = true;
+              void syncFullExamListToCloud(examsRef.current).catch(() => {
+                cloudSeededRef.current = false;
+                addToast('Could not upload initial exams to cloud database.');
+              });
+            }
+          }
+          return;
+        }
+        cloudEmptyConfirmedRef.current = false;
+        cloudSeededRef.current = true;
+        examsRef.current = cloudExams;
+        setExams(cloudExams);
+        try {
+          localStorage.setItem(DATA_REVISION_KEY, DATA_REVISION);
+        } catch {
+          // Ignore storage write errors
+        }
+      },
+      () => {
+        setCloudStatus('error');
+      }
+    );
+    return () => {
+      if (unsub) unsub();
+    };
+  }, [addToast]);
+
+  // Auto-seed brand-new empty Firestore DB as soon as owner signs in
+  useEffect(() => {
+    if (
+      !isCloudSyncEnabled() ||
+      !isOwner ||
+      cloudSeededRef.current ||
+      !cloudEmptyConfirmedRef.current ||
+      cloudStatus !== 'live'
+    ) {
+      return;
+    }
+    cloudSeededRef.current = true;
+    void syncFullExamListToCloud(examsRef.current).catch(() => {
+      cloudSeededRef.current = false;
+    });
+  }, [isOwner, cloudStatus]);
 
   // Persist Drive sync configuration
   useEffect(() => {
@@ -282,7 +439,13 @@ export function App() {
         });
         setDriveConfig(result.nextConfig);
         if (result.imported.length > 0) {
+          const prevSnapshot = examsRef.current;
           setExams(result.nextExams);
+          if (isCloudSyncEnabled() && isOwnerRef.current) {
+            void syncFullExamListToCloud(result.nextExams, prevSnapshot).catch(() => {
+              addToast('Drive update saved locally — cloud sync failed.');
+            });
+          }
           focusCalendarOnExam(result.imported[0].exam);
           const names = result.imported.map((item) => item.exam.name).join(', ');
           addToast(`Drive Sync: ${result.imported.length} new file(s) auto-added (${names})`, {
@@ -350,8 +513,15 @@ export function App() {
           if (file.name.toLowerCase().endsWith('.json')) {
             const rawText = await file.text();
             try {
+              if (!ensureCanEdit()) return null;
+              const prevSnapshot = examsRef.current;
               const imported = parseImportedExamsJson(rawText);
               setExams(imported);
+              if (isCloudSyncEnabled() && isOwnerRef.current) {
+                void syncFullExamListToCloud(imported, prevSnapshot).catch(() => {
+                  addToast('Imported locally — cloud sync failed.');
+                });
+              }
               addToast(`Imported ${imported.length} exams from ${file.name}`);
             } catch {
               addToast(`Could not parse JSON in ${file.name}`);
@@ -377,6 +547,7 @@ export function App() {
           );
 
           if (autoSave) {
+            if (!ensureCanEdit()) return parsed;
             const previousSnapshot = examsRef.current;
             const merged = mergeOrAddParsedExam(previousSnapshot, parsed, {
               localFileId: attachmentId,
@@ -385,6 +556,11 @@ export function App() {
             });
             examsRef.current = merged.exams;
             setExams(merged.exams);
+            if (isCloudSyncEnabled() && isOwnerRef.current) {
+              void upsertCloudExam(merged.exam).catch(() => {
+                addToast('Saved locally — cloud sync failed.');
+              });
+            }
             focusCalendarOnExam(merged.exam);
 
             const fieldSummary =
@@ -398,7 +574,13 @@ export function App() {
                 duration: 6500,
                 undoLabel: 'Undo',
                 onUndo: () => {
+                  const currentSnapshot = examsRef.current;
                   setExams(previousSnapshot);
+                  if (isCloudSyncEnabled() && isOwnerRef.current) {
+                    void syncFullExamListToCloud(previousSnapshot, currentSnapshot).catch(() => {
+                      addToast('Could not revert in cloud.');
+                    });
+                  }
                   addToast(`Reverted auto-import of "${merged.exam.name}"`);
                 },
                 actionLabel: 'Review',
@@ -520,17 +702,21 @@ export function App() {
     field: 'status' | 'result',
     value: ExamStatus | ResultStatus
   ) => {
-    setExams((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        return { ...item, [field]: value };
-      })
-    );
+    if (!ensureCanEdit()) return;
     const target = exams.find((e) => e.id === id);
-    if (target) addToast(`Updated ${target.name}`);
+    if (!target) return;
+    const updated: Exam = { ...target, [field]: value };
+    setExams((prev) => prev.map((item) => (item.id === id ? updated : item)));
+    if (isCloudSyncEnabled() && isOwnerRef.current) {
+      void upsertCloudExam(updated).catch(() => {
+        addToast(`Failed to sync ${target.name} to cloud.`);
+      });
+    }
+    addToast(`Synced ${target.name}`);
   };
 
   const handleSaveExam = (saved: Exam) => {
+    if (!ensureCanEdit()) return;
     setExams((prev) => {
       const exists = prev.some((item) => item.id === saved.id);
       if (exists) {
@@ -538,6 +724,11 @@ export function App() {
       }
       return [...prev, saved];
     });
+    if (isCloudSyncEnabled() && isOwnerRef.current) {
+      void upsertCloudExam(saved).catch(() => {
+        addToast(`Failed to sync "${saved.name}" to cloud.`);
+      });
+    }
     focusCalendarOnExam(saved);
     setExamModalOpen(false);
     addToast(editingExamId ? `Updated "${saved.name}"` : `Added "${saved.name}"`);
@@ -545,6 +736,10 @@ export function App() {
 
   const handleConfirmDelete = () => {
     if (!deleteTargetId) return;
+    if (!ensureCanEdit()) {
+      setDeleteTargetId(null);
+      return;
+    }
     const idx = exams.findIndex((e) => e.id === deleteTargetId);
     if (idx === -1) {
       setDeleteTargetId(null);
@@ -553,6 +748,11 @@ export function App() {
     const removed = exams[idx];
     setExams((prev) => prev.filter((e) => e.id !== deleteTargetId));
     setDeleteTargetId(null);
+    if (isCloudSyncEnabled() && isOwnerRef.current) {
+      void deleteCloudExam(removed.id).catch(() => {
+        addToast(`Failed to delete "${removed.name}" in cloud.`);
+      });
+    }
     addToast(`Deleted "${removed.name}"`, {
       duration: 5000,
       undoLabel: 'Undo',
@@ -562,6 +762,11 @@ export function App() {
           copy.splice(Math.min(idx, copy.length), 0, removed);
           return copy;
         });
+        if (isCloudSyncEnabled() && isOwnerRef.current) {
+          void upsertCloudExam(removed).catch(() => {
+            addToast(`Failed to restore "${removed.name}" in cloud.`);
+          });
+        }
         addToast(`Restored "${removed.name}"`);
       }
     });
@@ -747,8 +952,15 @@ export function App() {
       try {
         const text = ev.target?.result;
         if (typeof text !== 'string') throw new Error('Invalid file');
+        if (!ensureCanEdit()) return;
+        const prevSnapshot = examsRef.current;
         const imported = parseImportedExamsJson(text);
         setExams(imported);
+        if (isCloudSyncEnabled() && isOwnerRef.current) {
+          void syncFullExamListToCloud(imported, prevSnapshot).catch(() => {
+            addToast('Imported locally — cloud sync failed.');
+          });
+        }
         setBackupOpen(false);
         addToast(`Imported ${imported.length} exams successfully.`);
       } catch {
@@ -759,8 +971,15 @@ export function App() {
   };
 
   const handleResetDefaults = () => {
+    if (!ensureCanEdit()) return;
+    const prevSnapshot = examsRef.current;
     const fresh = structuredClone(INITIAL_EXAMS);
     setExams(fresh);
+    if (isCloudSyncEnabled() && isOwnerRef.current) {
+      void syncFullExamListToCloud(fresh, prevSnapshot).catch(() => {
+        addToast('Reset locally — cloud sync failed.');
+      });
+    }
     try {
       localStorage.setItem(DATA_REVISION_KEY, DATA_REVISION);
     } catch {
@@ -804,6 +1023,11 @@ export function App() {
         driveConfig={driveConfig}
         localDirHandle={localDirHandle}
         isCheckingDrive={isCheckingDrive}
+        cloudStatus={cloudStatus}
+        authEmail={authUser?.email ?? null}
+        isOwner={isOwner}
+        onSignIn={() => void handleGoogleSignIn()}
+        onSignOut={() => void handleGoogleSignOut()}
         onChangePhoto={() => photoInputRef.current?.click()}
         onOpenDriveSync={() => setDriveSyncOpen(true)}
         onOpenHomeScreen={() => setHomeScreenOpen(true)}
